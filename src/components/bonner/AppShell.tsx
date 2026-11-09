@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           {/* Demo identity switcher — replaced by real auth later */}
-          <Select value={currentUserId} onValueChange={actions.setCurrentUser}>
+          {SCHOLARS.length > 1 && <Select value={currentUserId} onValueChange={actions.setCurrentUser}>
             <SelectTrigger className="h-9 w-auto max-w-44 rounded-full text-xs" aria-label="Viewing as">
               <span className="text-muted-foreground">As</span>
               <SelectValue />
@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select>}
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-5 md:pb-12">{children}</main>

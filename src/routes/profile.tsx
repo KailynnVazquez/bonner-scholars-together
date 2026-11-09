@@ -25,10 +25,10 @@ function Profile() {
         <div className="grid h-16 w-16 place-items-center rounded-full bg-hero font-display text-xl font-semibold text-primary-foreground">{me?.initials}</div>
         <div>
           <div className="text-lg font-semibold">{me?.name}</div>
-          <div className="text-sm text-muted-foreground">Bonner Scholar · Class of {me?.classYear}</div>
+          <div className="text-sm text-muted-foreground">Bonner Scholar</div>
         </div>
       </div>
-      <p className="rounded-2xl bg-gold-soft p-4 text-sm">Accounts, service-hour tracking, and notifications are coming soon. For now, use the “As” menu at the top to switch between demo scholars.</p>
+      <p className="rounded-2xl bg-gold-soft p-4 text-sm">Accounts, service-hour tracking, and notifications are coming soon.</p>
       <Button variant="outline" className="rounded-full" onClick={() => { if (confirm("Delete all tasks and events?")) { actions.resetDemo(); toast.success("All tasks and events cleared"); } }}>Clear all data</Button>
     </div>
   );
