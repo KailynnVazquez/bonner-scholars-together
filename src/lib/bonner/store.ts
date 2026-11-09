@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from "react";
 import { format } from "date-fns";
-import { buildDemoEvents, buildDemoTasks, SCHOLARS } from "./demo-data";
+import { SCHOLARS } from "./demo-data";
 import type { BonnerEvent, Proof, Task, TaskStatus } from "./types";
 
 // Local persistence layer. Swap this module's internals for a backend later;
 // components only use the hooks/actions exported here.
-const KEY = "bonnerconnect:v1";
+const KEY = "bonnerconnect:v2";
 
 type State = { currentUserId: string; tasks: Task[]; events: BonnerEvent[] };
 
-const seed = (): State => ({ currentUserId: "s1", tasks: buildDemoTasks(), events: buildDemoEvents() });
+const seed = (): State => ({ currentUserId: "s1", tasks: [], events: [] });
 
 const serverState = seed();
 let state: State = serverState;
