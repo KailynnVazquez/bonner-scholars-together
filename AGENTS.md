@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- BonnerConnect data (tasks, events, current scholar) lives behind `src/lib/bonner/store.ts`; components use only its hooks/actions so the localStorage backend can later be swapped for Cloud + auth without UI changes.
+- The header "As" scholar switcher stands in for authentication; replace it with the signed-in user when auth is added.

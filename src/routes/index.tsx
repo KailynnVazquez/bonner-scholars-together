@@ -88,6 +88,6 @@ function Home() {
   );
 }
 
-export function Empty({ text }: { text: string }) {
+function Empty({ text }: { text: string }) {
   return <div className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">{text}</div>;
 }
