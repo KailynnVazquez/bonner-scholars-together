@@ -29,7 +29,7 @@ function Profile() {
         </div>
       </div>
       <p className="rounded-2xl bg-gold-soft p-4 text-sm">Accounts, service-hour tracking, and notifications are coming soon. For now, use the “As” menu at the top to switch between demo scholars.</p>
-      <Button variant="outline" className="rounded-full" onClick={() => { if (confirm("Reset all tasks and events to the demo data?")) { actions.resetDemo(); toast.success("Demo data restored"); } }}>Reset demo data</Button>
+      <Button variant="outline" className="rounded-full" onClick={() => { if (confirm("Delete all tasks and events?")) { actions.resetDemo(); toast.success("All tasks and events cleared"); } }}>Clear all data</Button>
     </div>
   );
 }
