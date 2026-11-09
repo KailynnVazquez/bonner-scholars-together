@@ -47,9 +47,9 @@ export function EventFormDialog({ open, onOpenChange, event, defaultDate }: { op
               </SelectContent>
             </Select>
           </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div className="col-span-3 space-y-1.5 sm:col-span-1"><Label htmlFor="e-date">Date</Label><Input id="e-date" type="date" value={d.date} onChange={(e) => up("date", e.target.value)} /></div>
-            <div className="col-span-3/2 space-y-1.5"><Label htmlFor="e-st">Start</Label><Input id="e-st" type="time" value={d.startTime} onChange={(e) => up("startTime", e.target.value)} /></div>
+          <div className="space-y-1.5"><Label htmlFor="e-date">Date</Label><Input id="e-date" type="date" value={d.date} onChange={(e) => up("date", e.target.value)} /></div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-1.5"><Label htmlFor="e-st">Start</Label><Input id="e-st" type="time" value={d.startTime} onChange={(e) => up("startTime", e.target.value)} /></div>
             <div className="space-y-1.5"><Label htmlFor="e-et">End</Label><Input id="e-et" type="time" value={d.endTime} onChange={(e) => up("endTime", e.target.value)} /></div>
           </div>
           <div className="space-y-1.5"><Label htmlFor="e-loc">Location</Label><Input id="e-loc" value={d.location} onChange={(e) => up("location", e.target.value)} /></div>
