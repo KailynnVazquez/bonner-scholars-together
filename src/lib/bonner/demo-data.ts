@@ -2,12 +2,7 @@ import { addDays, format } from "date-fns";
 import type { BonnerEvent, Scholar, Task } from "./types";
 
 export const SCHOLARS: Scholar[] = [
-  { id: "s1", name: "Amara Johnson", classYear: "2027", initials: "AJ" },
-  { id: "s2", name: "Zoe Williams", classYear: "2026", initials: "ZW" },
-  { id: "s3", name: "Imani Brooks", classYear: "2028", initials: "IB" },
-  { id: "s4", name: "Nia Thompson", classYear: "2027", initials: "NT" },
-  { id: "s5", name: "Kendall Harris", classYear: "2029", initials: "KH" },
-  { id: "s6", name: "Jada Carter", classYear: "2026", initials: "JC" },
+  { id: "s1", name: "You", classYear: "", initials: "Me" },
 ];
 
 const d = (offset: number) => format(addDays(new Date(), offset), "yyyy-MM-dd");
