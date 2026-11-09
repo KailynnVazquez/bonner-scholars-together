@@ -48,7 +48,7 @@ function CalendarPage() {
       : eachDayOfInterval({ start: startOfWeek(startOfMonth(cursor)), end: endOfWeek(endOfMonth(cursor)) });
   const step = (n: number) => setCursor((c) => (view === "week" ? addWeeks(c, n) : addMonths(c, n)));
   const upcoming = events.filter((e) => e.date >= key(new Date())).sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
-  const title = view === "week" ? `${format(days[0], "MMM d")} – ${format(days[6], "MMM d, yyyy")}` : format(cursor, "MMMM yyyy");
+  const title = view === "week" ? `${format(days[0]!, "MMM d")} – ${format(days[6]!, "MMM d, yyyy")}` : format(cursor, "MMMM yyyy");
 
   return (
     <div className="space-y-4">
