@@ -22,8 +22,8 @@ export function EventFormDialog({ open, onOpenChange, event, defaultDate }: { op
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!d.title.trim() || !d.date || !d.startTime || !d.endTime) return toast.error("Add a title, date, and times.");
-    if (d.endTime < d.startTime) return toast.error("End time must be after start time.");
+    if (!d.title.trim() || !d.date || !d.startTime || !d.endTime) { toast.error("Add a title, date, and times."); return; }
+    if (d.endTime < d.startTime) { toast.error("End time must be after start time."); return; }
     actions.saveEvent({ ...d, title: d.title.trim() });
     toast.success(d.id ? "Event updated" : "Event added to the shared calendar");
     onOpenChange(false);

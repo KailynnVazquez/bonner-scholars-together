@@ -35,10 +35,10 @@ export function TaskDetailDialog({ task, onClose }: { task: Task | null; onClose
 
   function submitProof() {
     if (task!.proofType === "link") {
-      if (!/^https?:\/\//.test(link)) return toast.error("Enter a valid link starting with http(s)://");
+      if (!/^https?:\/\//.test(link)) { toast.error("Enter a valid link starting with http(s)://"); return; }
       actions.submitProof(task!.id, { type: "link", value: link, note });
     } else {
-      if (!file) return toast.error("Choose a file to upload.");
+      if (!file) { toast.error("Choose a file to upload."); return; }
       actions.submitProof(task!.id, { type: task!.proofType, value: file.data, fileName: file.name, note });
     }
     toast.success("Submitted for review!");

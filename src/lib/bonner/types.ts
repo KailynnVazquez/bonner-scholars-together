@@ -28,7 +28,7 @@ export type Task = {
   proofType: ProofType;
   status: TaskStatus;
   proof?: Proof;
-  reviewNote?: string;
+  reviewNote?: string | undefined;
 };
 
 export const EVENT_CATEGORIES = [
