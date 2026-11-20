@@ -1,6 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
-import { CalendarDays, Home, ListChecks, User } from "lucide-react";
+import { CalendarDays, Home, ListChecks, LogOut, User } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { actions, useBonner } from "@/lib/bonner/store";
 import { SCHOLARS } from "@/lib/bonner/demo-data";
@@ -14,6 +17,14 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { currentUserId } = useBonner();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
@@ -52,6 +63,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               ))}
             </SelectContent>
           </Select>}
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={signOut}>
+            <LogOut /> Sign out
+          </Button>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-5 md:pb-12">{children}</main>

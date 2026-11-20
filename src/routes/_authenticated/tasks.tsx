@@ -12,7 +12,7 @@ import { TaskCard } from "@/components/bonner/cards";
 import { TaskFormDialog } from "@/components/bonner/TaskFormDialog";
 import { TaskDetailDialog } from "@/components/bonner/TaskDetailDialog";
 
-export const Route = createFileRoute("/tasks")({
+export const Route = createFileRoute("/_authenticated/tasks")({
   head: () => ({
     meta: [
       { title: "Tasks — BonnerConnect" },

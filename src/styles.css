@@ -153,3 +153,8 @@
 @utility bg-hero {
   background-image: var(--gradient-hero);
 }
+
+@keyframes welcome-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

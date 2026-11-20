@@ -11,7 +11,7 @@ import { EventFormDialog } from "@/components/bonner/EventFormDialog";
 import { EventDetailDialog } from "@/components/bonner/EventDetailDialog";
 import type { BonnerEvent } from "@/lib/bonner/types";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "BonnerConnect — Home" },

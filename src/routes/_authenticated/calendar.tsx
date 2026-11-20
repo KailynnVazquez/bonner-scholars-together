@@ -12,7 +12,7 @@ import { EventRow, fmtTime } from "@/components/bonner/cards";
 import { EventFormDialog } from "@/components/bonner/EventFormDialog";
 import { EventDetailDialog } from "@/components/bonner/EventDetailDialog";
 
-export const Route = createFileRoute("/calendar")({
+export const Route = createFileRoute("/_authenticated/calendar")({
   head: () => ({
     meta: [
       { title: "Shared Calendar — BonnerConnect" },
