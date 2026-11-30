@@ -33,3 +33,4 @@ use the editor.
 - BonnerConnect data (tasks, events, current scholar) lives behind `src/lib/bonner/store.ts`; components use only its hooks/actions so the localStorage backend can later be swapped for Cloud + auth without UI changes.
 - The header "As" scholar switcher stands in for authentication; replace it with the signed-in user when auth is added.
 - Accounts use Lovable Cloud email/password auth; usernames live in `public.profiles` (created by signup trigger). All app pages sit under `src/routes/_authenticated/` so signed-out visitors go to `/auth`.
+- Sign-up is limited to @spelman.edu: checked in `src/lib/bonner/email-domain.ts` and by the `enforce_spelman_email` trigger on auth.users — backend check makes it unbypassable.

@@ -1,3 +1,4 @@
+import { isSpelmanEmail, SPELMAN_EMAIL_ERROR } from "@/lib/bonner/email-domain";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -42,6 +43,7 @@ function AuthPage() {
         setTimeout(() => navigate({ to: "/", replace: true }), 1800);
       } else if (mode === "signup") {
         if (username.trim().length < 3) throw new Error("Username must be at least 3 characters");
+        if (!isSpelmanEmail(email)) throw new Error(SPELMAN_EMAIL_ERROR);
         const { error } = await supabase.auth.signUp({
           email,
           password,
